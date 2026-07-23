@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DnG">
+  <title>DnG - Personal Health System</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-orb"></div>
+    <h1>DnG</h1>
+    <p>HEALTH // SYSTEM</p>
+    <span>Engineered by Vishwa</span>
+  </div>
+
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="aurora aurora-three"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="home" aria-label="DnG home">
+        <span>D</span>
+        <b>DnG</b>
+      </button>
+      <p class="brand-subtitle">PERSONAL HEALTH SYSTEM</p>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="home"><i>01</i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="food"><i>02</i><span>Food</span></button>
+        <button class="nav-item" data-view="workouts"><i>03</i><span>Workouts</span></button>
+        <button class="nav-item" data-view="body"><i>04</i><span>Body</span></button>
+        <button class="nav-item" data-view="wellness"><i>05</i><span>Wellness</span></button>
+        <button class="nav-item" data-view="habits"><i>06</i><span>Habits</span></button>
+        <button class="nav-item" data-view="analytics"><i>07</i><span>Analytics</span></button>
+        <button class="nav-item" data-view="notes"><i>08</i><span>Notes</span></button>
+        <button class="nav-item" data-view="settings"><i>09</i><span>Settings</span></button>
+        <button class="nav-item" data-view="about"><i>10</i><span>About</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span>Current level</span>
+        <strong id="sidebar-level">Beginner</strong>
+        <small id="sidebar-xp">0 XP</small>
+      </div>
+
+      <div class="engineer-credit">
+        <span>Engineered by</span>
+        <strong>Vishwa</strong>
+        <small>Copyright 2026</small>
+      </div>
+    </aside>
+
+    <main>
+      <section class="view active" id="home-view">
+        <header class="topbar home-topbar">
+          <div>
+            <p class="eyebrow" id="today-label">TODAY</p>
+            <h1 id="home-greeting">Good evening.</h1>
+            <p class="subhead">Your body. Your data. One clean system.</p>
+          </div>
+          <div class="home-system-panel">
+            <div class="clock-module">
+              <strong id="live-time">--:--</strong>
+              <span id="live-date">LOADING DATE</span>
+            </div>
+            <button class="weather-module" id="weather-button" type="button">
+              <strong id="weather-temp">--°</strong>
+              <span id="weather-condition">ENABLE WEATHER</span>
+              <small id="weather-detail">LOCATION PERMISSION</small>
+            </button>
+            <div class="date-nav">
+              <button class="icon-button" id="prev-day" aria-label="Previous day">&lt;</button>
+              <button class="soft-button" id="today-button">TODAY</button>
+              <button class="icon-button" id="next-day" aria-label="Next day">&gt;</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <article class="daily-score-card">
+            <div>
+              <p class="eyebrow">DAILY SCORE</p>
+              <h2><span id="daily-score">0</span><small>/100</small></h2>
+              <p id="score-label">Build your day.</p>
+            </div>
+            <div class="score-ring-container">
+              <div class="score-ring" id="score-ring"></div>
+              <span id="score-ring-value">0</span>
+            </div>
+          </article>
+
+          <article class="batman-hero-card">
+            <div class="batman-header">
+              <div>
+                <p class="eyebrow">BATMAN PROGRESSION</p>
+                <h3 id="batman-status-title">Bruce Wayne</h3>
+              </div>
+              <span id="batman-stage-tag" class="batman-tag">WAYNE MODE</span>
+            </div>
+            <div class="batman-stage-container">
+              <div class="bat-signal-aura" id="bat-signal-aura"></div>
+              <div class="batman-character" id="batman-character" data-stage="wayne">
+                <div class="character-wrapper">
+                  <div class="character-head"></div>
+                  <div class="character-cowl" id="character-cowl"></div>
+                  <div class="character-body"></div>
+                  <div class="character-emblem" id="character-emblem">🦇</div>
+                  <div class="character-cape" id="character-cape"></div>
+                  <div class="character-legs">
+                    <div class="leg leg-left"></div>
+                    <div class="leg leg-right"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="batman-progress-bar">
+              <div class="batman-progress-fill" id="batman-progress-fill" style="width: 0%;"></div>
+            </div>
+            <p class="batman-quote" id="batman-quote">"It's not who I am underneath, but what I do that defines me."</p>
+          </article>
+
+          <article class="coach-card">
+            <p class="eyebrow">AI INSIGHTS</p>
+            <h2>Coach signals</h2>
+            <div id="coach-insights" class="insight-list"></div>
+          </article>
+        </section>
+
+        <section class="glass-card fitness-card">
+          <div class="section-title">
+            <div><p class="eyebrow">GOOGLE FIT & HEALTH CONNECT</p><h2>Phone Health Data</h2></div>
+            <div class="fitness-actions" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="batman-tag" id="google-fit-status">FIT: DISCONNECTED</span>
+              <button class="primary-button compact" id="connect-google-fit-btn">🔗 Grant Permission</button>
+              <button class="soft-button compact" id="sync-fitness-btn">⚡ Sync Fit</button>
+            </div>
+          </div>
+          <div class="fitness-grid">
+            <div class="fitness-metric">
+              <span class="fitness-icon">👟</span>
+              <div>
+                <strong id="fitness-steps">0</strong>
+                <small>Steps</small>
+              </div>
+            </div>
+            <div class="fitness-metric">
+              <span class="fitness-icon">🔥</span>
+              <div>
+                <strong id="fitness-calories">0 kcal</strong>
+                <small>Burned</small>
+              </div>
+            </div>
+            <div class="fitness-metric">
+              <span class="fitness-icon">🧍</span>
+              <div>
+                <strong id="fitness-stand">0 / 12</strong>
+                <small>Stand Hrs</small>
+              </div>
+            </div>
+            <div class="fitness-metric">
+              <span class="fitness-icon">❤️</span>
+              <div>
+                <strong id="fitness-hr">-- bpm</strong>
+                <small>Heart Rate</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="widget-grid" id="dashboard-widgets"></section>
+
+        <section class="two-column">
+          <article class="glass-card">
+            <div class="section-title">
+              <div><p class="eyebrow">HYDRATION</p><h2>Animated water tracker</h2></div>
+              <span id="water-score">0% score</span>
+            </div>
+            <div class="water-panel">
+              <div class="water-orb"><div id="water-fill"></div><strong id="water-percent">0%</strong></div>
+              <div>
+                <h3 id="water-total">0 ml</h3>
+                <p id="water-goal-copy">of 3000 ml target</p>
+                <div class="quick-actions">
+                  <button data-water="250">+250</button>
+                  <button data-water="500">+500</button>
+                  <button data-water="750">Bottle</button>
+                  <button data-water-custom>Custom</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="section-title">
+              <div><p class="eyebrow">SUPPLEMENTS</p><h2>Adherence</h2></div>
+              <span id="supplement-percent">0%</span>
+            </div>
+            <div id="supplement-list" class="pill-list"></div>
+          </article>
+          <article class="glass-card caffeine-card">
+            <div class="section-title">
+              <div><p class="eyebrow">CAFFEINE</p><h2>Daily intake</h2></div>
+              <span id="caffeine-status">0%</span>
+            </div>
+            <div class="caffeine-readout">
+              <strong id="caffeine-total">0 mg</strong>
+              <p id="caffeine-copy">of 400 mg daily limit</p>
+            </div>
+            <div class="quick-actions">
+              <button data-caffeine="40">Tea +40</button>
+              <button data-caffeine="63">Espresso +63</button>
+              <button data-caffeine="80">Coffee +80</button>
+              <button data-caffeine-custom>Custom</button>
+              <button data-caffeine-reset>Reset</button>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section class="view" id="food-view">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">NUTRITION OS</p>
+            <h1>Food and micronutrients</h1>
+            <p class="subhead">Indian foods, packaged foods, recipes, favorites, and daily adequacy insights.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="soft-button" id="open-food-dialog">+ Custom food</button>
+          </div>
+        </header>
+
+        <section class="glass-card label-scan-section">
+          <div class="section-title compact">
+            <div>
+              <p class="eyebrow">LABEL SCAN</p>
+              <h2>Scan product nutrition</h2>
+            </div>
+          </div>
+          <button type="button" class="label-scan-dropzone" id="label-scan-trigger" aria-label="Take a photo of the nutrition label">
+            <img id="scan-preview" alt="Last scanned label" hidden>
+            <div class="label-scan-copy" id="label-scan-copy">
+              <strong>Tap to take a photo</strong>
+              <span>Photograph the nutrition facts panel on the back of the package. Macros and micros are added to today's food log automatically.</span>
+            </div>
+          </button>
+          <input id="label-photo-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+          <div class="label-scan-status">
+            <p id="scan-status">Ready to scan.</p>
+            <div class="confidence-meter"><i id="scan-confidence"></i></div>
+            <small id="scan-warning">Configure the AI backend URL in Settings before your first scan.</small>
+          </div>
+          <div id="scan-last-entry" class="scan-last-entry"></div>
+        </section>
+
+        <section class="glass-card search-card">
+          <div class="search-row">
+            <input id="food-search" type="search" placeholder="Search paneer, dosa, chicken, sauce, restaurant meal...">
+            <button class="primary-button" id="online-search">Open Food Facts</button>
+          </div>
+          <div class="source-tabs">
+            <button class="chip active" data-food-filter="all">All</button>
+            <button class="chip" data-food-filter="staple">Indian staples</button>
+            <button class="chip" data-food-filter="restaurant">Restaurant</button>
+            <button class="chip" data-food-filter="recipe">Recipes</button>
+            <button class="chip" data-food-filter="custom">My foods</button>
+            <button class="chip locked" id="usda-info">USDA ready</button>
+          </div>
+        </section>
+
+        <section class="nutrition-layout">
+          <div>
+            <div class="section-title">
+              <div><p class="eyebrow">SEARCH RESULTS</p><h2>Log a serving</h2></div>
+              <span id="food-result-count">0 foods</span>
+            </div>
+            <div id="food-results" class="food-results"></div>
+          </div>
+          <aside>
+            <div class="section-title compact">
+              <div><p class="eyebrow">TODAY</p><h2>Meal log</h2></div>
+            </div>
+            <div id="meal-summary" class="glass-card meal-summary"></div>
+            <div id="meal-list" class="meal-list"></div>
+          </aside>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-title">
+            <div><p class="eyebrow">ADEQUACY</p><h2>Micronutrient dashboard</h2></div>
+          </div>
+          <div id="micro-dashboard" class="micro-dashboard"></div>
+        </section>
+      </section>
+
+      <section class="view" id="workouts-view">
+        <header class="topbar">
+          <div><p class="eyebrow">TRAINING SYSTEM</p><h1>Workout tracker</h1><p class="subhead">Exercises, sets, reps, PR detection, calendar history, and training XP.</p></div>
+        </header>
+        <section class="two-column">
+          <form class="glass-card form-card" id="workout-form">
+            <div class="section-title compact"><div><p class="eyebrow">LOG WORKOUT</p><h2>Training entry</h2></div></div>
+            <div class="form-grid">
+              <label>Date<input name="date" type="date" required></label>
+              <label>Exercise<select name="exercise" id="exercise-select"></select></label>
+              <label>Category<select name="category"><option>Chest</option><option>Back</option><option>Shoulders</option><option>Arms</option><option>Legs</option><option>Core</option><option>Cardio</option><option>Sports</option></select></label>
+              <label>Sets<input name="sets" type="number" min="0" step="1"></label>
+              <label>Reps<input name="reps" type="number" min="0" step="1"></label>
+              <label>Weight (kg)<input name="weight" type="number" min="0" step="0.5"></label>
+              <label>Duration (min)<input name="duration" type="number" min="0" step="1"></label>
+              <label>Distance (km)<input name="distance" type="number" min="0" step="0.1"></label>
+              <label>Calories burned<input name="calories" type="number" min="0" step="1"></label>
+            </div>
+            <button class="primary-button full" type="submit">Save workout</button>
+          </form>
+          <div>
+            <div id="pr-grid" class="pr-grid"></div>
+            <div class="section-title compact"><div><p class="eyebrow">HISTORY</p><h2>Workout calendar</h2></div></div>
+            <div id="workout-history" class="timeline"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="body-view">
+        <header class="topbar">
+          <div><p class="eyebrow">PHYSIQUE ANALYTICS</p><h1>Body tracking</h1><p class="subhead">BMI, BMR, TDEE, body fat, FFMI, waist-to-height ratio, and measurement trends.</p></div>
+        </header>
+        <section class="two-column">
+          <form class="glass-card form-card" id="body-form">
+            <div class="section-title compact"><div><p class="eyebrow">CHECK-IN</p><h2>Measurements</h2></div></div>
+            <div class="form-grid">
+              <label>Date<input name="date" type="date" required></label>
+              <label>Weight (kg)<input name="weight" type="number" min="1" step="0.1" required></label>
+              <label>Height (cm)<input name="height" type="number" min="50" step="0.1" required></label>
+              <label>Age<input name="age" type="number" min="1" step="1"></label>
+              <label>Sex<select name="sex"><option>male</option><option>female</option></select></label>
+              <label>Activity<select name="activity"><option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55">Moderate</option><option value="1.725">Very active</option></select></label>
+              <label>Waist (cm)<input name="waist" type="number" min="0" step="0.1"></label>
+              <label>Chest (cm)<input name="chest" type="number" min="0" step="0.1"></label>
+              <label>Neck (cm)<input name="neck" type="number" min="0" step="0.1"></label>
+              <label>Hips (cm)<input name="hips" type="number" min="0" step="0.1"></label>
+              <label>Arms (cm)<input name="arms" type="number" min="0" step="0.1"></label>
+              <label>Forearms (cm)<input name="forearms" type="number" min="0" step="0.1"></label>
+              <label>Thighs (cm)<input name="thighs" type="number" min="0" step="0.1"></label>
+              <label>Calves (cm)<input name="calves" type="number" min="0" step="0.1"></label>
+              <label>Body fat (%)<input name="bodyFat" type="number" min="0" max="80" step="0.1"></label>
+            </div>
+            <button class="primary-button full" type="submit">Save check-in</button>
+          </form>
+          <div>
+            <div id="body-calculations" class="metric-grid"></div>
+            <div class="section-title compact"><div><p class="eyebrow">TREND</p><h2>Current vs previous</h2></div></div>
+            <div id="body-history" class="timeline"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="wellness-view">
+        <header class="topbar">
+          <div><p class="eyebrow">RECOVERY OS</p><h1>Wellness tracker</h1><p class="subhead">Symptoms, mood, energy, sleep, stress, and abnormal body observations.</p></div>
+        </header>
+        <div class="notice">This tracker is not medical diagnosis. Seek urgent care for severe symptoms, breathing trouble, chest pain, confusion, or rapidly worsening swelling.</div>
+        <section class="two-column">
+          <form class="glass-card form-card" id="wellness-form">
+            <div class="form-grid">
+              <label>Date and time<input name="datetime" type="datetime-local" required></label>
+              <label>Symptom<select name="type"><option>Fever</option><option>Headache</option><option>Cough</option><option>Pain</option><option>Swelling</option><option>Fatigue</option><option>Stress</option><option>Anxiety</option><option>Digestion</option><option>Other</option></select></label>
+              <label>Severity<select name="severity"><option>Mild</option><option>Moderate</option><option>Severe</option></select></label>
+              <label>Temperature (C)<input name="temperature" type="number" min="30" max="45" step="0.1"></label>
+              <label>Location<input name="location" placeholder="e.g. throat, left ankle"></label>
+              <label>Duration<input name="duration" placeholder="e.g. 2 hours"></label>
+              <label>Mood<select name="mood"><option>Excellent</option><option>Good</option><option>Neutral</option><option>Poor</option><option>Bad</option></select></label>
+              <label>Energy 1-10<input name="energy" type="number" min="1" max="10" step="1"></label>
+              <label>Sleep hours<input name="sleepHours" type="number" min="0" max="16" step="0.25"></label>
+              <label>Sleep quality 1-10<input name="sleepQuality" type="number" min="1" max="10" step="1"></label>
+              <label>Stress 1-10<input name="stress" type="number" min="1" max="10" step="1"></label>
+            </div>
+            <label>Details<textarea name="details" rows="4" placeholder="What changed? What helped? What made it worse?"></textarea></label>
+            <button class="primary-button full" type="submit">Save wellness entry</button>
+          </form>
+          <div>
+            <div id="wellness-summary" class="metric-grid"></div>
+            <div class="section-title compact"><div><p class="eyebrow">TIMELINE</p><h2>Recent body signals</h2></div></div>
+            <div id="wellness-history" class="timeline"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="habits-view">
+        <header class="topbar">
+          <div><p class="eyebrow">CONSISTENCY ENGINE</p><h1>Habits and gamification</h1><p class="subhead">Streaks, XP, levels, monthly consistency, and achievements.</p></div>
+          <button class="primary-button" id="add-habit-button">+ Custom habit</button>
+        </header>
+        <section class="hero-grid">
+          <article class="glass-card level-card"><p class="eyebrow">LEVEL</p><h2 id="level-name">Beginner</h2><p id="level-copy">Earn XP by completing health actions.</p><div class="bar"><i id="xp-bar"></i></div></article>
+          <article class="glass-card"><p class="eyebrow">ACHIEVEMENTS</p><div id="achievement-list" class="achievement-list"></div></article>
+        </section>
+        <div id="habit-grid" class="habit-grid"></div>
+      </section>
+
+      <section class="view" id="analytics-view">
+        <header class="topbar">
+          <div><p class="eyebrow">REPORTS</p><h1>Analytics</h1><p class="subhead">Weekly, monthly, and yearly views with smooth visual trends.</p></div>
+        </header>
+        <section class="report-grid">
+          <article class="glass-card"><p class="eyebrow">WEEKLY REPORT</p><h2>Calories, protein, water, workouts</h2><div id="weekly-chart" class="chart-bars"></div></article>
+          <article class="glass-card"><p class="eyebrow">MONTHLY REPORT</p><h2>Goal completion</h2><div id="monthly-chart" class="radial-list"></div></article>
+          <article class="glass-card"><p class="eyebrow">YEARLY REPORT</p><h2>Health trends</h2><div id="yearly-chart" class="trend-line"></div></article>
+        </section>
+      </section>
+
+      <section class="view" id="notes-view">
+        <header class="topbar">
+          <div><p class="eyebrow">KNOWLEDGE BASE</p><h1>Notes</h1><p class="subhead">Fitness, health, study, personal notes, tags, and checklist-style writing.</p></div>
+          <button class="primary-button" id="new-note">+ New note</button>
+        </header>
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+
+      <section class="view" id="settings-view">
+        <header class="topbar">
+          <div><p class="eyebrow">CONTROL PANEL</p><h1>Settings</h1><p class="subhead">Theme, units, notifications, export, backup, and app install controls.</p></div>
+        </header>
+        <form id="settings-form" class="settings-stack">
+          <section class="glass-card form-card">
+            <div class="section-title compact"><div><p class="eyebrow">GOALS</p><h2>Daily targets</h2></div></div>
+            <div class="form-grid">
+              <label>Calories<input name="calories" type="number" min="1"></label>
+              <label>Protein (g)<input name="protein" type="number" min="1"></label>
+              <label>Carbs (g)<input name="carbs" type="number" min="1"></label>
+              <label>Fat (g)<input name="fat" type="number" min="1"></label>
+              <label>Fiber (g)<input name="fiber" type="number" min="1"></label>
+              <label>Water (ml)<input name="water" type="number" min="250" step="250"></label>
+              <label>Caffeine limit (mg)<input name="caffeine" type="number" min="0" step="10"></label>
+              <label>Steps<input name="steps" type="number" min="0" step="500"></label>
+              <label>Sleep hours<input name="sleep" type="number" min="0" step="0.25"></label>
+            </div>
+          </section>
+          <section class="glass-card form-card">
+            <div class="section-title compact"><div><p class="eyebrow">PREFERENCES</p><h2>App controls</h2></div></div>
+            <div class="form-grid">
+              <label>Theme<select name="theme"><option value="black">Nothing black</option><option value="light">Nothing white</option></select></label>
+              <label>Units<select name="units"><option value="metric">Metric</option><option value="imperial">Imperial</option></select></label>
+              <label>Water reminder<select name="waterReminder"><option>On</option><option>Off</option></select></label>
+              <label>Workout reminder<select name="workoutReminder"><option>On</option><option>Off</option></select></label>
+              <label class="full-field">AI backend URL<input name="aiEndpoint" type="url" inputmode="url" placeholder="https://your-backend.example/api/scan-nutrition"><small class="data-note">Your OpenAI key belongs only in the private server .env file, never here.</small></label>
+            </div>
+            <div class="settings-actions">
+              <button type="button" class="soft-button" id="export-json">Backup JSON</button>
+              <button type="button" class="soft-button" id="export-csv">Export CSV</button>
+              <button type="button" class="soft-button" id="export-pdf">PDF report</button>
+              <button type="button" class="primary-button" id="install-app" disabled>Install app</button>
+            </div>
+            <p id="install-status" class="data-note">Preparing app installation...</p>
+          <section class="glass-card form-card" style="margin-top:16px;">
+            <div class="section-title compact">
+              <div><p class="eyebrow">MULTI-USER ACCESS</p><h2>Share AI Label Scan with Others</h2></div>
+              <button type="button" class="soft-button compact" id="copy-ai-instructions">📋 Copy Guide</button>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin-top:8px;">Want a friend or family member to use AI Nutrition Label Scanning on their phone?</p>
+            <ol style="font-size:13px; line-height:1.6; padding-left:20px; color:var(--text); margin-top:6px;">
+              <li>Keep your PC scan server running (<code>cd server &amp;&amp; npm start</code>).</li>
+              <li>Send them the <b>dng-v2.3.0.apk</b> to install on their Android phone.</li>
+              <li>On their phone, open <b>Settings</b> &rarr; enter <b>AI Backend URL</b>: <br><code style="color:var(--emerald); font-family:monospace;">http://YOUR-PC-IP:8787/api/scan-nutrition</code></li>
+              <li>Tap <b>Save Settings</b> on their phone. They can now scan any food label using their camera!</li>
+            </ol>
+          </section>
+
+          <button class="primary-button" type="submit">Save settings</button>
+        </form>
+      </section>
+
+      <section class="view" id="about-view">
+        <header class="topbar">
+          <div><p class="eyebrow">DnG 2.1</p><h1>Personal Health System</h1><p class="subhead">Monochrome health tracking, designed and engineered by Vishwa.</p></div>
+        </header>
+        <section class="about-grid">
+          <article class="glass-card about-card"><p class="eyebrow">CREDITS</p><h2>Engineered by Vishwa</h2><p>Senior product design, UI/UX engineering, nutrition tracking architecture, fitness systems, and full-stack app packaging.</p></article>
+          <article class="glass-card about-card"><p class="eyebrow">VERSION</p><h2 id="app-version">2.2.0</h2><p>DnG - offline-first health APK with a monochrome dot-matrix interface.</p></article>
+          <article class="glass-card about-card"><p class="eyebrow">CHANGELOG</p><ul><li>Rebranded the app to DnG.</li><li>Added live clock, location-based weather, and caffeine tracking.</li><li>Added AI nutrition-label scanning through a private backend.</li><li>Introduced a black-and-white system interface.</li></ul></article>
+          <article class="glass-card about-card"><p class="eyebrow">PRIVACY</p><p>Your data is stored locally on your device by default. Cloud sync is intentionally marked as a future integration until a backend is connected.</p></article>
+          <article class="glass-card about-card"><p class="eyebrow">CONTACT</p><p>Creator: Vishwa<br>Email: shivavishwaa@gmail.com</p></article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="direct-camera-input" accept="image/*" capture="environment" style="display:none">
+  <button class="fab camera-fab" id="fab-button" aria-label="Scan food label">📷</button>
+
+  <dialog id="serving-dialog">
+    <form method="dialog" id="serving-form">
+      <header><div><p class="eyebrow">LOG FOOD</p><h2 id="serving-name">Food</h2></div><button class="icon-button" type="button" value="cancel" formnovalidate data-close-dialog>x</button></header>
+      <p id="serving-meta"></p>
+      <label>Serving amount (grams or ml)<input id="serving-amount" type="number" min="1" step="1" value="100" required></label>
+      <label>Meal<select id="serving-meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option><option>Pre-workout</option><option>Post-workout</option></select></label>
+      <div class="dialog-actions"><button type="button" class="soft-button" value="cancel" formnovalidate data-close-dialog>Cancel</button><button class="primary-button" value="default">Add to meal</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="food-dialog">
+    <form method="dialog" id="food-form">
+      <header><div><p class="eyebrow">CUSTOM FOOD</p><h2>Add label data</h2></div><button class="icon-button" type="button" value="cancel" formnovalidate data-close-dialog>x</button></header>
+      <div class="form-grid compact">
+        <label>Name<input name="name" required></label><label>Brand<input name="brand"></label>
+        <label>Calories<input name="calories" type="number" min="0" required></label><label>Protein (g)<input name="protein" type="number" min="0" step="0.1"></label>
+        <label>Carbs (g)<input name="carbs" type="number" min="0" step="0.1"></label><label>Fat (g)<input name="fat" type="number" min="0" step="0.1"></label>
+        <label>Fiber (g)<input name="fiber" type="number" min="0" step="0.1"></label><label>Sugar (g)<input name="sugar" type="number" min="0" step="0.1"></label>
+        <label>Sodium (mg)<input name="sodium" type="number" min="0" step="0.1"></label><label>Potassium (mg)<input name="potassium" type="number" min="0" step="0.1"></label>
+        <label>Iron (mg)<input name="iron" type="number" min="0" step="0.1"></label><label>Calcium (mg)<input name="calcium" type="number" min="0" step="0.1"></label>
+        <label>Zinc (mg)<input name="zinc" type="number" min="0" step="0.1"></label><label>Magnesium (mg)<input name="magnesium" type="number" min="0" step="0.1"></label>
+        <label>Vitamin C (mg)<input name="vitaminC" type="number" min="0" step="0.1"></label><label>Vitamin D (mcg)<input name="vitaminD" type="number" min="0" step="0.1"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="soft-button" value="cancel" formnovalidate data-close-dialog>Cancel</button><button class="primary-button" value="default">Save food</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="note-dialog">
+    <form method="dialog" id="note-form">
+      <header><div><p class="eyebrow">NOTE</p><h2>Capture an idea</h2></div><button class="icon-button" type="button" value="cancel" formnovalidate data-close-dialog>x</button></header>
+      <label>Title<input name="title" required></label>
+      <label>Category<select name="category"><option>Fitness</option><option>Health</option><option>Study</option><option>Personal</option></select></label>
+      <label>Tags<input name="tags" placeholder="cutting, recipe, exam"></label>
+      <label>Note<textarea name="content" rows="9" placeholder="- checklist item&#10;Workout thought&#10;Meal idea" required></textarea></label>
+      <div class="dialog-actions"><button type="button" class="soft-button" value="cancel" formnovalidate data-close-dialog>Cancel</button><button class="primary-button" value="default">Save note</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="food-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

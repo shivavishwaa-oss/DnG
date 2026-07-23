@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "DnG - Personal Health System",
+  "short_name": "DnG",
+  "description": "Monochrome nutrition, workout, body, wellness, caffeine, weather, habit, analytics, and notes system. Engineered by Vishwa.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["health", "fitness", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Log food",
+      "short_name": "Food",
+      "url": "./index.html?view=food"
+    },
+    {
+      "name": "Log workout",
+      "short_name": "Workout",
+      "url": "./index.html?view=workouts"
+    },
+    {
+      "name": "Body check-in",
+      "short_name": "Body",
+      "url": "./index.html?view=body"
+    },
+    {
+      "name": "Wellness journal",
+      "short_name": "Wellness",
+      "url": "./index.html?view=wellness"
+    }
+  ]
+}
